@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#04030b">
+  <title>Бюро архитектурных предсказаний — ЯМА</title>
+  <meta name="description" content="Выберите три карты и узнайте, что ждёт вас в 2027 году. Новогодний проект ЯМА.">
+  <link rel="icon" type="image/svg+xml" href="icon.svg">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="predictions.js"></script>
+  <script defer src="art.js"></script>
+  <script defer src="sky.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <div id="scene" data-state="home">
+    <header>
+      <span class="year">2027</span>
+    </header>
+    <main>
+      <section id="home" aria-labelledby="title">
+        <div class="welcome label">Добро пожаловать в</div>
+        <h1 id="title"><span class="bureau">Бюро</span> <span>архитектурных</span> <span>предсказаний</span></h1>
+        <div class="invitation">
+          <button id="start" class="magic">Узнать будущее</button>
+        </div>
+      </section>
+      <section id="reading" aria-label="Расклад карт" hidden>
+        <div id="prompt" aria-live="polite">
+          <div class="label" id="progress"></div>
+          <h2></h2>
+        </div>
+        <div id="deck"></div>
+        <div id="picked"></div>
+      </section>
+      <section id="result" hidden aria-labelledby="forecast">
+        <article class="paper">
+          <h2 class="label" id="forecast" tabindex="-1">В 2027 ГОДУ...</h2>
+          <p id="quote"></p>
+          <div class="rule">✦</div>
+        </article>
+        <div class="actions">
+          <button id="share" class="magic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V2m-5 5 5-5 5 5M6 10H4v11h16V10h-2"/></svg>Поделиться</button>
+          <button id="again"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 10a8.3 8.3 0 1 1 1.4 7.3M4 4v6h6"/></svg>Другое предсказание</button>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <a href="https://t.me/inside_yama" target="_blank" rel="noopener noreferrer">Разработано в <strong>ЯМА</strong></a>
+      <small>*предсказания спроектированы в рамках эскизной концепции и должны быть скорректированы в рабочем проектировании.</small>
+    </footer>
+  </div>
+  <dialog id="sheet" aria-labelledby="message">
+    <form method="dialog"><button aria-label="Закрыть" class="close">×</button></form>
+    <h2 id="message"></h2>
+    <p id="shareText"></p>
+    <a id="download" class="magic" download="ЯМА-2027.png">Сохранить открытку</a>
+    <a id="telegram" target="_blank" rel="noopener noreferrer">Текст и ссылка в Telegram</a>
+  </dialog>
+  <div id="cardName" aria-hidden="true" hidden></div>
+</body>
+</html>

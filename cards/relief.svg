@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="916" height="1418" viewBox="0 0 916 1418" fill="none" stroke-linejoin="round" stroke-linecap="round">
+  <defs>
+    <!-- Контуры тиснения совпадают с рисунком на рубашке. Свет сверху слева. -->
+    <g id="border">
+      <rect x="35" y="36" width="846" height="1346" rx="56"/>
+      <rect x="56" y="58" width="803" height="1301" rx="51"/>
+    </g>
+    <g id="arc">
+      <path d="M56 414C104 305 230 202 365 182Q458 169 458 75Q458 169 551 182C686 202 812 305 859 414"/>
+      <path d="M56 608C64 502 221 313 447 312M469 312C695 313 852 502 859 608"/>
+      <path d="M365 182Q458 178 458 259Q458 178 551 182"/>
+      <path d="M56 608Q60 708 163 710M859 608Q855 708 753 710"/>
+    </g>
+    <g id="pattern">
+      <use href="#arc"/>
+      <use href="#arc" transform="translate(0 1420) scale(1 -1)"/>
+      <path d="M458 294L707 712L458 1112L208 712Z"/>
+    </g>
+    <g id="sun">
+      <circle cx="458" cy="717" r="99"/>
+      <path d="M209 713L707 715M458 618V416M434 620L404 469M411 630L363 515M391 644L330 559M374 664L303 602M362 689L277 647M483 621L517 469M505 631L559 520M526 645L590 567M543 665L617 609M555 689L639 650"/>
+    </g>
+    <g id="edges">
+      <use href="#border" stroke-width="16"/>
+      <use href="#pattern" stroke-width="12"/>
+      <use href="#sun" stroke-width="9"/>
+    </g>
+    <filter id="soft" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="7"/></filter>
+    <filter id="fine" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="2.1"/></filter>
+    <linearGradient id="metal" x1="0" y1="0" x2=".65" y2="1">
+      <stop stop-color="#fff"/><stop offset=".37" stop-color="#f8eaff"/><stop offset=".64" stop-color="#b39bdd"/><stop offset="1" stop-color="#fff3ff"/>
+    </linearGradient>
+    <radialGradient id="dome" cx=".28" cy=".2" r=".86">
+      <stop stop-color="#fff" stop-opacity=".37"/><stop offset=".58" stop-color="#efeaff" stop-opacity="0"/>
+      <stop offset=".86" stop-color="#16073d" stop-opacity=".17"/><stop offset="1" stop-color="#100423" stop-opacity=".6"/>
+    </radialGradient>
+    <linearGradient id="facet" x2=".6" y2="1">
+      <stop stop-color="#fff" stop-opacity=".21"/><stop offset=".47" stop-color="white" stop-opacity="0"/>
+      <stop offset="1" stop-color="#100031" stop-opacity=".26"/>
+    </linearGradient>
+  </defs>
+  <path d="M458 294L707 712L458 1112L208 712Z" fill="url(#facet)"/>
+  <circle cx="458" cy="717" r="98" fill="url(#dome)"/>
+  <g filter="url(#soft)">
+    <use href="#edges" x="6" y="11" stroke="#09021f" opacity=".92"/>
+    <use href="#edges" x="-4" y="-6" stroke="#ede5ff" opacity=".49"/>
+  </g>
+  <g filter="url(#fine)">
+    <use href="#edges" x="3" y="5" stroke="#110629" opacity=".84"/>
+    <use href="#edges" x="-1" y="-1.8" stroke="url(#metal)" opacity=".49"/>
+  </g>
+  <use href="#border" stroke="url(#metal)" stroke-width="4"/>
+  <use href="#pattern" stroke="url(#metal)" stroke-width="3.5"/>
+  <use href="#sun" stroke="url(#metal)" stroke-width="3"/>
+</svg>
