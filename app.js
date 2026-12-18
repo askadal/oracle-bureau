@@ -212,8 +212,8 @@ function showFront(card){
   const turn=card.querySelector('.flip').getAnimations().find(a=>a.animationName==='turn');
   const visible=()=>!turn||turn.playState==='finished'||turn.effect.getComputedTiming().progress>=.5;
   return new Promise(resolve=>{
-    const listeners=new AbortController(),options={signal:listeners.signal};
-    let held=null,expired=false;
+    const listeners=new AbortController(),options={signal:listeners.signal,capture:true};
+    let held=null,expired=false,press=null;
     const timer=setTimeout(()=>{
       expired=true;
       if(held===null)finish();
@@ -225,20 +225,23 @@ function showFront(card){
       resolve();
     }
     function lift(e){
-      if(held===null||(e.pointerId!==undefined&&held!==e.pointerId))return;
+      if(e.pointerId!==undefined&&e.pointerId!==press?.id)return;
+      const tap=e.type==='pointerup'&&press&&
+        Math.hypot(e.clientX-press.x,e.clientY-press.y)<20;
+      press=null;
       held=null;
-      if(expired)finish();
+      if(expired||(tap&&visible()))finish();
     }
     window.addEventListener('pointerdown',e=>{
-      if(!e.isPrimary||e.button!==0||e.target.closest('a,button,[role=button]'))return;
+      if(!e.isPrimary){press=null;held=null;if(expired)finish();return}
+      if(e.button!==0||e.target.closest('a,button,[role=button]'))return;
+      // На телефоне после отпускания пальца событие click может не прийти.
+      press={id:e.pointerId,x:e.clientX,y:e.clientY};
       const r=card.getBoundingClientRect();
       if(e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom)held=e.pointerId;
     },options);
     for(const name of ['pointerup','pointercancel','blur','pagehide'])window.addEventListener(name,lift,options);
     document.addEventListener('visibilitychange',lift,options);
-    window.addEventListener('click',e=>{
-      if(visible()&&!e.target.closest('a,button,[role=button]'))finish();
-    },options);
     window.addEventListener('keydown',e=>{
       if(e.repeat||!['Enter',' '].includes(e.key)||e.target.closest('a,button,[role=button]')||!visible())return;
       e.preventDefault();
